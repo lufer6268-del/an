@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para la mejor ingeniera ambiental 🌿</title>
+<meta name="theme-color" content="#07051a">
+
+<!-- Fuentes de Google (única dependencia externa permitida) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   PALETA GALAXIA (cambia aquí los colores)
+   ========================================================== */
+:root{
+  --fondo:#07051a;
+  --violeta:#8b5cf6;
+  --rosa:#ff6ec7;
+  --cian:#5ee7ff;
+  --verde:#5dffb0;
+  --crema:#f7f2ff;
+  --vidrio:rgba(255,255,255,.08);
+  --borde:rgba(255,255,255,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--fondo);color:var(--crema);overflow:hidden}
+h1,h2,.num{font-family:'Unbounded',system-ui,sans-serif}
+button{font-family:inherit;color:inherit;cursor:pointer;min-height:44px;min-width:44px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ---------- Fondo galaxia ---------- */
+#galaxia{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.nebulosa{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;will-change:transform;pointer-events:none}
+.n1{width:340px;height:340px;background:var(--violeta);opacity:.35;top:-80px;left:-100px;animation:mov1 18s ease-in-out infinite alternate}
+.n2{width:300px;height:300px;background:var(--rosa);opacity:.25;bottom:-90px;right:-80px;animation:mov2 22s ease-in-out infinite alternate}
+.n3{width:240px;height:240px;background:var(--cian);opacity:.18;top:40%;left:50%;animation:mov3 16s ease-in-out infinite alternate}
+@keyframes mov1{to{transform:translate(140px,200px) scale(1.2)}}
+@keyframes mov2{to{transform:translate(-160px,-180px) scale(1.15)}}
+@keyframes mov3{to{transform:translate(-200px,140px) scale(.8)}}
+
+/* ---------- Estructura ---------- */
+.app{position:fixed;inset:0;z-index:2;max-width:520px;margin:0 auto}
+.vidrio{background:var(--vidrio);border:1px solid var(--borde);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.paso{
+  position:absolute;inset:0;padding:70px 22px 40px;overflow-y:auto;opacity:0;pointer-events:none;
+  transform:translateY(26px) scale(.98);transition:opacity .6s ease,transform .6s ease;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;
+}
+.paso.activo{opacity:1;pointer-events:auto;transform:none}
+.it{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--i,0)*100ms + 250ms)}
+.paso.activo .it{opacity:1;transform:none}
+h2.tit{font-size:clamp(1.3rem,5.5vw,1.8rem);line-height:1.25}
+.grad{background:linear-gradient(90deg,var(--cian),var(--rosa),var(--verde));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:fluye 6s linear infinite}
+@keyframes fluye{to{background-position:200% 0}}
+.suave{opacity:.85;line-height:1.6}
+.btn{
+  background:linear-gradient(135deg,var(--rosa),var(--violeta));border:none;border-radius:999px;
+  padding:14px 34px;font-weight:800;font-size:1.02rem;color:#fff;
+  animation:pulso 2.2s ease-out infinite;
+}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,110,199,.55)}100%{box-shadow:0 0 0 22px rgba(255,110,199,0)}}
+.btn.sec{background:var(--vidrio);border:1px solid var(--borde);animation:none}
+.puntos{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;z-index:10;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.puntos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:transform .4s ease,background .4s ease}
+.puntos i.on{background:var(--cian);transform:scale(1.5)}
+
+/* ---------- Entrada ---------- */
+#entrada{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px;text-align:center;background:rgba(7,5,26,.55);backdrop-filter:blur(6px);transition:opacity .8s ease}
+#entrada.oculta{opacity:0;pointer-events:none}
+#entrada .planeta{font-size:70px;animation:flota 3.2s ease-in-out infinite}
+#entrada h1{font-size:clamp(1.5rem,6.5vw,2.1rem)}
+#entrada p{max-width:28ch;opacity:.85}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+
+/* ---------- 0. Intro ---------- */
+.titular{font-size:clamp(1.7rem,8vw,2.4rem);font-weight:800;line-height:1.2}
+.titular .p{display:inline-block;opacity:0;transform:translateY(30px) rotate(4deg);transition:opacity .6s ease,transform .6s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--w)*120ms + 300ms)}
+.paso.activo .titular .p{opacity:1;transform:none}
+#luna{background:none;border:none;font-size:3.2rem;animation:flota 4s ease-in-out infinite}
+
+/* ---------- 1. Frases motivacionales ---------- */
+.frase-caja{padding:30px 22px;min-height:190px;display:flex;align-items:center;justify-content:center;width:100%;position:relative;overflow:hidden}
+.frase{font-family:'Caveat',cursive;font-size:clamp(1.8rem,8vw,2.5rem);line-height:1.25}
+.frase.cambia{animation:frase .8s cubic-bezier(.2,1.2,.4,1)}
+@keyframes frase{0%{opacity:0;transform:translateY(30px) scale(.9)}100%{opacity:1;transform:none}}
+.barra-frase{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--cian),var(--rosa));transform-origin:left;transform:scaleX(0)}
+.barra-frase.corre{animation:corre 4.5s linear forwards}
+@keyframes corre{to{transform:scaleX(1)}}
+.fila{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- 2. Respiración ---------- */
+.respira{position:relative;width:210px;height:210px;display:grid;place-items:center}
+.respira .aro{
+  position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(94,231,255,.55),rgba(139,92,246,.18) 70%);
+  border:2px solid var(--cian);box-shadow:0 0 40px rgba(94,231,255,.35);
+  transform:scale(.55);transition:transform 4s ease-in-out;
+}
+.rtxt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+#respTexto{font-family:'Unbounded',sans-serif;font-size:1.15rem}
+#respNum{font-family:'Unbounded',sans-serif;font-size:1.8rem;color:var(--cian);min-height:2.2rem}
+#respCiclo{font-weight:700;color:var(--cian);min-height:1.4rem}
+
+/* ---------- 3. Juego: el reno y los arbolitos ---------- */
+.hud{width:100%;display:flex;align-items:center;gap:12px}
+.hud .icono{font-size:2rem}
+.hud .carril{flex:1;height:12px;border-radius:12px;background:rgba(255,255,255,.15);overflow:hidden}
+.hud .relleno{height:100%;width:100%;background:linear-gradient(90deg,var(--verde),var(--cian));transform-origin:left;transform:scaleX(0);transition:transform .4s ease;border-radius:12px}
+.hud b{font-family:'Unbounded',sans-serif;font-size:.85rem;min-width:54px;text-align:right}
+.arena{
+  position:relative;width:100%;height:min(46dvh,380px);border-radius:22px;overflow:hidden;touch-action:none;user-select:none;
+  background:linear-gradient(180deg,rgba(20,10,60,.55),rgba(10,60,50,.55));border:1px solid var(--borde);
+}
+.arena .suelo{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(rgba(255,255,255,.85),#dfe9ff);border-radius:50% 50% 0 0/100% 100% 0 0}
+.nieve{position:absolute;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:nieva linear infinite}
+@keyframes nieva{to{transform:translateY(420px) translateX(20px)}}
+.arbol{position:absolute;left:0;top:0;font-size:34px;line-height:1;will-change:transform;pointer-events:none}
+.reno{position:absolute;left:0;bottom:12px;font-size:56px;line-height:1;will-change:transform;pointer-events:none}
+.reno span{display:block;transform-origin:50% 100%}
+.reno.salta span{animation:salta .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes salta{0%{transform:scale(1)}40%{transform:scale(1.25,.85)}70%{transform:scale(.9,1.2) translateY(-8px)}100%{transform:none}}
+.frasepop{
+  position:absolute;left:50%;top:12%;width:86%;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.35;
+  color:#fff;background:rgba(7,5,26,.62);padding:10px 14px;border-radius:16px;
+  pointer-events:none;animation:fpop 4.8s ease-out forwards;
+}
+@keyframes fpop{
+  0%{opacity:0;transform:translate(-50%,16px) scale(.85)}
+  6%{opacity:1;transform:translate(-50%,0) scale(1.04)}
+  10%{transform:translate(-50%,0) scale(1)}
+  90%{opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-14px) scale(1)}}
+.mas{position:absolute;bottom:70px;font-weight:800;color:var(--verde);pointer-events:none;animation:sube .8s ease-out forwards}
+@keyframes sube{to{transform:translateY(-50px);opacity:0}}
+.controles{display:flex;gap:12px;width:100%;justify-content:center}
+.controles button{flex:1;max-width:150px;font-size:1.3rem}
+#pista{min-height:1.4rem;font-weight:600;color:var(--cian);font-size:.9rem}
+
+/* ---------- 4. Premio: jardín, foto y día de salida ---------- */
+.jardin{position:absolute;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;overflow:hidden}
+.flor{position:absolute;bottom:-4px;width:56px;height:150px;transform-origin:50% 100%}
+.flor .tallo{position:absolute;left:50%;bottom:0;width:4px;height:100%;margin-left:-2px;background:linear-gradient(var(--verde),#1a8f5a);border-radius:4px;transform-origin:bottom;transform:scaleY(0)}
+.flor .cabeza{position:absolute;left:50%;top:0;width:44px;height:44px;margin-left:-22px;transform:scale(0)}
+.flor .cabeza i{position:absolute;left:50%;top:50%;width:16px;height:22px;margin:-22px 0 0 -8px;border-radius:50%;background:var(--pet);transform-origin:50% 22px;transform:rotate(var(--r))}
+.flor .cabeza b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ffe14d}
+.paso.activo .flor .tallo{animation:crece 1.6s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:var(--d)}
+.paso.activo .flor .cabeza{animation:abre 1s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--d) + 1.2s)}
+.flor.meciendo{animation:mece 4s ease-in-out infinite alternate}
+@keyframes crece{to{transform:scaleY(1)}}
+@keyframes abre{to{transform:scale(1) rotate(25deg)}}
+@keyframes mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.contenido5{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:150px}
+.polaroid{background:#fff;color:#2a1e3a;padding:12px 12px 14px;border-radius:6px;width:min(250px,68vw);transform:rotate(-3deg);box-shadow:0 14px 34px rgba(0,0,0,.5);position:relative}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:24px;margin-left:-40px;background:rgba(255,225,120,.85);transform:rotate(3deg)}
+.polaroid .foto{aspect-ratio:1;background:#e9e0f5;border-radius:3px;overflow:hidden;display:grid;place-items:center;font-size:3.4rem}
+.polaroid img{width:100%;height:100%;object-fit:cover}
+.polaroid p{font-family:'Caveat',cursive;font-size:1.25rem;margin-top:8px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--borde);background:var(--vidrio);font-weight:700;font-size:.92rem;transition:transform .2s ease,background .3s ease}
+.chip:active{transform:scale(.94)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--verde),var(--cian));color:#04251a;border-color:transparent}
+.sub{font-weight:800;font-size:1.05rem}
+#btnWsp{display:inline-block;text-decoration:none;opacity:.45;pointer-events:none;animation:none}
+#btnWsp.lista{opacity:1;pointer-events:auto;animation:pulso 2.2s ease-out infinite}
+#hint{font-size:.82rem;opacity:.7}
+
+/* ---------- Confeti ---------- */
+.conf{position:fixed;z-index:200;pointer-events:none;width:9px;height:14px;border-radius:2px;animation:explota 1.5s cubic-bezier(.1,.8,.3,1) forwards}
+.conf.c{width:9px;height:9px;border-radius:50%}
+@keyframes explota{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+
+/* ---------- Música ---------- */
+.musica{position:fixed;top:max(30px,calc(env(safe-area-inset-top) + 20px));right:10px;z-index:60;display:flex;align-items:center;gap:4px;padding:0 10px}
+.musica button{background:none;border:none;font-size:1.2rem}
+.musica input{width:60px;accent-color:var(--rosa);min-height:44px}
+
+/* ---------- Respeta usuarios que prefieren menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .it,.titular .p{opacity:1;transform:none}
+  .flor .tallo{transform:scaleY(1)}.flor .cabeza{transform:scale(1)}
+  .respira .aro{transition:transform 4s ease-in-out!important}   /* el círculo de respirar siempre se mueve */
+}
+</style>
+</head>
+<body>
+
+<canvas id="galaxia" aria-hidden="true"></canvas>
+<div class="nebulosa n1" aria-hidden="true"></div>
+<div class="nebulosa n2" aria-hidden="true"></div>
+<div class="nebulosa n3" aria-hidden="true"></div>
+
+<!-- Pantalla de entrada: el toque permite que la música pueda sonar -->
+<div id="entrada">
+  <div class="planeta" aria-hidden="true">🪐</div>
+  <h1 class="grad" id="entradaTitulo"></h1>
+  <p id="entradaTexto"></p>
+  <button class="btn" id="btnAbrir">Toca para abrir</button>
+</div>
+
+<div class="musica vidrio" role="group" aria-label="Reproductor de música">
+  <button id="btnMusica" aria-label="Pausar música">⏸</button>
+  <input type="range" id="volumen" min="0" max="1" step="0.05" value="0.6" aria-label="Volumen">
+</div>
+<div class="puntos" id="puntos" aria-hidden="true"></div>
+
+<div class="app" id="app">
+
+  <!-- 0. INTRO -->
+  <section class="paso" data-n="0">
+    <button id="luna" class="it" style="--i:0" aria-label="Luna secreta">🌙</button>
+    <h1 class="titular" id="titular"></h1>
+    <p class="suave it" style="--i:5" id="introTexto"></p>
+    <button class="btn it" style="--i:6" data-sig id="btnEmpezar"></button>
+    <p id="mensajeSecreto" role="status" class="suave" style="min-height:1.5rem;color:var(--cian);font-weight:800"></p>
+  </section>
+
+  <!-- 1. FRASES MOTIVACIONALES -->
+  <section class="paso" data-n="1">
+    <h2 class="tit grad it" style="--i:0" id="tituloFrases"></h2>
+    <div class="frase-caja vidrio it" style="--i:1">
+      <p class="frase" id="frase" aria-live="polite"></p>
+      <div class="barra-frase" id="barraFrase"></div>
+    </div>
+    <div class="fila it" style="--i:2">
+      <button class="btn sec" id="otraFrase">Otra frase ✨</button>
+      <button class="btn" data-sig id="btnFrasesSig"></button>
+    </div>
+  </section>
+
+  <!-- 2. RESPIRACIÓN -->
+  <section class="paso" data-n="2">
+    <h2 class="tit grad it" style="--i:0" id="tituloResp"></h2>
+    <p class="suave it" style="--i:1" id="textoResp"></p>
+    <div class="respira it" style="--i:2" id="respira"><div class="aro" id="aro"></div><div class="rtxt"><span id="respTexto"></span><span id="respNum"></span></div></div>
+    <p id="respCiclo" role="status"></p>
+    <div class="fila it" style="--i:3">
+      <button class="btn sec" id="btnRespirar"></button>
+      <button class="btn" data-sig id="btnRespSig"></button>
+    </div>
+  </section>
+
+  <!-- 3. JUEGO: EL RENO Y LOS ARBOLITOS -->
+  <section class="paso" data-n="3">
+    <h2 class="tit grad it" style="--i:0" id="tituloJuego"></h2>
+    <p class="suave it" style="--i:1" id="textoJuego"></p>
+    <div class="hud it" style="--i:2">
+      <span class="icono" aria-hidden="true">🎄</span>
+      <div class="carril"><div class="relleno" id="relleno"></div></div>
+      <b id="marcador">0/10</b>
+    </div>
+    <div class="arena it" style="--i:3" id="arena" aria-label="Zona de juego: mueve al reno para atrapar los arbolitos">
+      <div class="suelo"></div>
+      <div class="reno" id="reno"><span>🦌</span></div>
+    </div>
+    <div class="controles it" style="--i:4">
+      <button class="btn sec" id="izq" aria-label="Mover a la izquierda">◀</button>
+      <button class="btn sec" id="der" aria-label="Mover a la derecha">▶</button>
+    </div>
+    <p id="pista" role="status"></p>
+  </section>
+
+  <!-- 4. PREMIO: JARDÍN, FOTO Y DÍA DE SALIDA -->
+  <section class="paso" data-n="5">
+    <div class="jardin" id="jardin" aria-hidden="true"></div>
+    <div class="contenido5">
+      <h2 class="tit grad it" style="--i:0" id="tituloSi"></h2>
+      <!-- FOTO: guarda tu foto en la misma carpeta con el nombre indicado en CONFIG.archivoFoto -->
+      <div class="polaroid it" style="--i:1">
+        <div class="foto"><img id="foto1" alt="" hidden><span id="fotoRespaldo" aria-hidden="true">📸</span></div>
+        <p id="pie"></p>
+      </div>
+      <p class="sub it" style="--i:4" id="preguntaDia"></p>
+      <div class="chips it" style="--i:5" id="dias"></div>
+      <a class="btn it" style="--i:6" id="btnWsp" target="_blank" rel="noopener"></a>
+      <p id="hint" class="it" style="--i:7"></p>
+      <p id="firmaFinal" class="it suave" style="--i:8;font-family:'Caveat',cursive;font-size:1.4rem"></p>
+    </div>
+  </section>
+</div>
+
+<!-- Música: el archivo debe llamarse exactamente igual y estar en la misma carpeta -->
+<!-- "loop" hace que la canción se repita sola cuando termina -->
+<audio id="audio" src="A1.mp3.mp3" loop preload="auto"></audio>
+
+<script>
+/* ==========================================================
+   CONFIG — TODO LO QUE SE PERSONALIZA ESTÁ AQUÍ
+   Cambia solo lo que está entre comillas.
+   ========================================================== */
+const CONFIG = {
+
+  // ---- NOMBRES ----
+  nombreElla: "María de los Ángeles",   // PERSONALIZA: el nombre de ella
+  nombreTuyo: "Luis",                 // PERSONALIZA: tu nombre corto (se usa en el mensaje de WhatsApp)
+  apellidoTuyo: "Vásquez",            // PERSONALIZA: tu apellido (aparece en la firma al final)
+
+  // ---- TU WHATSAPP (para que ella te responda con su elección) ----
+  // PERSONALIZA: código de país + número, sin espacios ni signos. Perú = 51
+  whatsapp: "51912167641",
+
+  // ---- PANTALLA DE ENTRADA ----
+  entradaTitulo: "Hice algo para ti",                 // PERSONALIZA
+  entradaTexto:  "Pausa de 2 minutos en tus finales.", // PERSONALIZA
+
+  // ---- INTRO ----
+  titular: "Hola, {ella}",                            // PERSONALIZA: {ella} se cambia por su nombre
+  introTexto: "Sé que estás en plena semana de finales, trabajos y laboratorio en la UNP. Esto es una pausa corta para que te rías un rato 🌿", // PERSONALIZA
+  btnEmpezar: "Empezar",                              // PERSONALIZA
+  secreto: "Psst… la luna dice que vas a aprobar todo 🌙✨", // PERSONALIZA: frase al tocar la lunita (easter egg)
+
+  // ---- PALABRAS MOTIVACIONALES ----
+  tituloFrases: "Antes de nada, recuerda esto",       // PERSONALIZA
+  btnFrasesSig: "Siguiente ›",                        // PERSONALIZA
+  // PERSONALIZA: agrega, quita o cambia frases (una por línea)
+  frases: [
+    "Una muestra a la vez, un examen a la vez.",
+    "Ya sobreviviste a todos tus días difíciles. Este también.",
+    "Ingeniera ambiental: salvando el planeta y tus notas.",
+    "Descansar también es avanzar.",
+    "Lo que hoy te estresa, mañana será tu anécdota.",
+    "Tu esfuerzo de hoy es tu título de mañana.",
+    "Respira. Tú sabes más de lo que crees.",
+    "Falta menos de lo que parece. ¡Tú puedes!"
+  ],
+
+  // ---- RESPIRACIÓN ----
+  tituloResp: "Un minuto para respirar",              // PERSONALIZA
+  textoResp: "Sigue el círculo: inhala cuando crece, exhala cuando se achica.", // PERSONALIZA
+  ciclosRespiracion: 3,                               // PERSONALIZA: cuántas veces respira (cada ciclo dura 8 segundos)
+  textoCiclo: "Ciclo",                                // PERSONALIZA
+  btnRespirar: "Repetir 🫧",                         // PERSONALIZA
+  btnRespSig: "Mini juego ›",                         // PERSONALIZA
+  textoInhala: "Inhala",                              // PERSONALIZA
+  textoExhala: "Exhala",                              // PERSONALIZA
+  textoListo:  "Mucho mejor 😌",                      // PERSONALIZA
+
+  // ---- JUEGO (el reno atrapa arbolitos) ----
+  tituloJuego: "Ayuda al reno 🦌",                    // PERSONALIZA
+  textoJuego: "Mueve al reno con el dedo y atrapa los arbolitos que caen.", // PERSONALIZA
+  metaArboles: 10,                                    // PERSONALIZA: cuántos arbolitos hay que atrapar para ganar
+  pistaInicio: "Desliza el dedo de lado a lado 👆",   // PERSONALIZA
+  // PERSONALIZA: frases que salen al atrapar cada arbolito (se usan en orden)
+  pistaOk: [
+    "¡Uno! Esto sí es trabajo de campo 🎄",
+    "¡Dos! Más rápido que entregar el informe 📄",
+    "¡Tres! Ni el profe de finales te frena 😎",
+    "¡Cuatro! Ya cuenta como práctica de laboratorio 🔬",
+    "¡Mitad! Menos mal que no había que calcular 😅",
+    "¡Seis! El reno ya pidió aumento 🦌💸",
+    "¡Siete! Ni Santa lo hace tan bien 🎅",
+    "¡Ocho! Tu título ya se nota desde aquí 🎓",
+    "¡Nueve! Uno más y se acaba el estrés 🔥",
+    "¡Diez! Reno y arbolitos aprobados con 20 🏆"
+  ],
+
+  // ---- PREMIO: DÍA DE SALIDA ----
+  tituloSi: "¡10 arbolitos! Ganaste 🎉",              // PERSONALIZA: título al ganar el juego
+  archivoFoto: "f1.jpg.jpeg",                         // PERSONALIZA: nombre exacto de tu foto (misma carpeta)
+  fotoAlt: "Foto de la salida",                       // PERSONALIZA: descripción de la foto
+  pieFoto: "Salgo raro en esta foto 😅 Necesito una nueva cuando salgamos de nuevo.", // PERSONALIZA: texto bajo la foto
+  hora: "5:00 pm",                                    // PERSONALIZA: hora fija de la salida
+  preguntaDia: "¿Qué día de la próxima semana salimos? Será a las {hora} 🕔", // PERSONALIZA: {hora} se cambia por la hora de arriba
+  usarFechas: true,                                   // PERSONALIZA: true = muestra la fecha real de la próxima semana (ej. "Lunes 21 dic"); false = solo el nombre del día
+  dias: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"], // PERSONALIZA: días disponibles
+  btnWsp: "Avisarle por WhatsApp 💬",                 // PERSONALIZA
+  hintWsp: "Elige un día para continuar",                // PERSONALIZA
+  // PERSONALIZA: mensaje que se envía a tu WhatsApp. Usa {dia}, {hora}, {tuyo} y {ella}.
+  mensajeWsp: "Hola {tuyo}, soy {ella} 😄 ¡Atrapé los 10 arbolitos con el reno! Salimos el {dia} a las {hora}."
+};
+
+/* ==========================================================
+   CÓDIGO (no es necesario tocar de aquí hacia abajo)
+   ========================================================== */
+const $ = (id) => document.getElementById(id);
+const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+const vibrar = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const movReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// --- Textos fijos ---
+$("entradaTitulo").textContent = CONFIG.entradaTitulo;
+$("entradaTexto").textContent  = CONFIG.entradaTexto;
+$("introTexto").textContent    = CONFIG.introTexto;
+$("btnEmpezar").textContent    = CONFIG.btnEmpezar;
+$("tituloFrases").textContent  = CONFIG.tituloFrases;
+$("btnFrasesSig").textContent  = CONFIG.btnFrasesSig;
+$("tituloResp").textContent    = CONFIG.tituloResp;
+$("textoResp").textContent     = CONFIG.textoResp;
+$("btnRespirar").textContent   = CONFIG.btnRespirar;
+$("btnRespSig").textContent    = CONFIG.btnRespSig;
+$("tituloJuego").textContent   = CONFIG.tituloJuego;
+$("textoJuego").textContent    = CONFIG.textoJuego;
+$("tituloSi").textContent      = CONFIG.tituloSi;
+$("pie").textContent           = CONFIG.pieFoto;
+$("preguntaDia").textContent   = CONFIG.preguntaDia.replace("{hora}", CONFIG.hora);
+$("btnWsp").textContent        = CONFIG.btnWsp;
+$("hint").textContent          = CONFIG.hintWsp;
+$("firmaFinal").textContent     = "— " + CONFIG.nombreTuyo + " " + CONFIG.apellidoTuyo;
+
+// Titular palabra por palabra
+CONFIG.titular.replace("{ella}", CONFIG.nombreElla).split(" ").forEach((w, i) => {
+  const s = document.createElement("span");
+  s.className = "p"; s.style.setProperty("--w", i); s.textContent = w;
+  $("titular").appendChild(s); $("titular").appendChild(document.createTextNode(" "));
+});
+
+// --- Foto con respaldo ---
+const foto = $("foto1");
+foto.alt = CONFIG.fotoAlt;
+foto.onload  = () => { foto.hidden = false; $("fotoRespaldo").hidden = true; };
+foto.onerror = () => { foto.hidden = true;  $("fotoRespaldo").hidden = false; };
+foto.src = CONFIG.archivoFoto;
+
+/* ---------- GALAXIA (canvas: estrellas, parpadeo y estrellas fugaces) ---------- */
+const cv = $("galaxia"), ctx = cv.getContext("2d");
+let W, H, estrellas = [], fugaces = [], px = 0, py = 0;
+function ajustar() {
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  estrellas = Array.from({ length: Math.floor(W * H / 5500) }, () => ({
+    x: Math.random() * W, y: Math.random() * H, z: Math.random() * 0.9 + 0.1,
+    r: Math.random() * 1.4 + 0.3, f: Math.random() * 6.28, v: Math.random() * 0.03 + 0.01,
+    c: rnd(["#ffffff", "#cfe9ff", "#ffd6f2", "#d5c9ff"])
+  }));
+}
+function dibujar() {
+  ctx.clearRect(0, 0, W, H);
+  estrellas.forEach((s) => {
+    s.f += s.v;
+    if (!movReducido) { s.x -= s.z * 0.12; if (s.x < -2) s.x = W + 2; }
+    const o = 0.45 + 0.55 * Math.sin(s.f);
+    ctx.globalAlpha = Math.max(0.1, o) * (0.4 + s.z * 0.6);
+    ctx.fillStyle = s.c;
+    ctx.beginPath(); ctx.arc(s.x + px * s.z * 18, s.y + py * s.z * 18, s.r * (0.6 + s.z), 0, 6.283); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  if (!movReducido && Math.random() < 0.012) fugaces.push({ x: Math.random() * W, y: Math.random() * H * 0.5, l: 0, vx: 7 + Math.random() * 5, vy: 3 + Math.random() * 3 });
+  fugaces = fugaces.filter((f) => f.l < 38);
+  fugaces.forEach((f) => {
+    f.x += f.vx; f.y += f.vy; f.l++;
+    const g = ctx.createLinearGradient(f.x, f.y, f.x - f.vx * 9, f.y - f.vy * 9);
+    g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.vx * 9, f.y - f.vy * 9); ctx.stroke();
+  });
+  if (!movReducido) requestAnimationFrame(dibujar);
+}
+window.addEventListener("resize", () => { ajustar(); if (movReducido) dibujar(); });
+window.addEventListener("pointermove", (e) => { px = (e.clientX / W - 0.5); py = (e.clientY / H - 0.5); });
+ajustar(); dibujar();
+
+/* ---------- CONFETI ---------- */
+const coloresConfeti = ["#ff6ec7", "#8b5cf6", "#5ee7ff", "#5dffb0", "#ffe14d", "#ffffff"];
+function confeti(x, y, n = 26) {
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("span"), a = Math.random() * 6.283, d = 70 + Math.random() * 140;
+    c.className = "conf" + (Math.random() > .5 ? " c" : "");
+    c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = rnd(coloresConfeti);
+    c.style.setProperty("--dx", Math.cos(a) * d + "px"); c.style.setProperty("--dy", Math.sin(a) * d + 40 + "px");
+    c.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+    document.body.appendChild(c); setTimeout(() => c.remove(), 1600);
+  }
+}
+const centro = () => [window.innerWidth / 2, window.innerHeight / 2];
+
+/* ---------- NAVEGACIÓN ENTRE PASOS ---------- */
+const pasos = [...document.querySelectorAll(".paso")];
+pasos.forEach(() => $("puntos").appendChild(document.createElement("i")));
+let actual = 0;
+function ir(n) {
+  actual = n;
+  pasos.forEach((p, i) => p.classList.toggle("activo", i === n));
+  document.querySelectorAll("#puntos i").forEach((d, i) => d.classList.toggle("on", i === n));
+  if (n === 1) iniciarFrases(); else detenerFrases();
+  if (n === 2) iniciarRespiracion(); else detenerRespiracion();
+  if (n === 3) iniciarJuego();
+  if (n !== 3 && juegoActivo) { juegoActivo = false; cancelAnimationFrame(rafJuego); }
+  if (n === 4) { confeti(...centro(), 80); vibrar([40, 40, 80]); }
+}
+document.querySelectorAll("[data-sig]").forEach((b) => b.addEventListener("click", () => ir(actual + 1)));
+
+/* ---------- MÚSICA ---------- */
+const audio = $("audio"), btnMusica = $("btnMusica");
+audio.volume = 0.6;
+$("btnAbrir").addEventListener("click", () => {
+  $("entrada").classList.add("oculta");
+  ir(0);
+  audio.play().catch(() => { btnMusica.textContent = "▶"; });
+});
+btnMusica.addEventListener("click", () => {
+  if (audio.paused) { audio.play(); btnMusica.textContent = "⏸"; btnMusica.setAttribute("aria-label", "Pausar música"); }
+  else { audio.pause(); btnMusica.textContent = "▶"; btnMusica.setAttribute("aria-label", "Reproducir música"); }
+});
+$("volumen").addEventListener("input", (e) => { audio.volume = e.target.value; });
+// Por si el navegador corta el bucle: si la canción termina, vuelve a empezar
+audio.addEventListener("ended", () => { audio.currentTime = 0; audio.play(); });
+
+/* ---------- 0. LUNA SECRETA (easter egg) ---------- */
+let toquesLuna = 0;
+$("luna").addEventListener("click", (e) => {
+  toquesLuna++;
+  const r = e.currentTarget.getBoundingClientRect();
+  confeti(r.left + r.width / 2, r.top + r.height / 2, 14);
+  if (toquesLuna >= 3) { $("mensajeSecreto").textContent = CONFIG.secreto; confeti(...centro(), 60); toquesLuna = 0; }
+});
+
+/* ---------- 1. FRASES MOTIVACIONALES ---------- */
+let idxFrase = -1, tmrFrase = null;
+function mostrarFrase() {
+  idxFrase = (idxFrase + 1) % CONFIG.frases.length;
+  const f = $("frase"), b = $("barraFrase");
+  f.textContent = CONFIG.frases[idxFrase];
+  f.classList.remove("cambia"); void f.offsetWidth; f.classList.add("cambia");
+  b.classList.remove("corre"); void b.offsetWidth; b.classList.add("corre");
+}
+function iniciarFrases() { detenerFrases(); idxFrase = -1; mostrarFrase(); tmrFrase = setInterval(mostrarFrase, 4500); }
+function detenerFrases() { clearInterval(tmrFrase); }
+$("otraFrase").addEventListener("click", () => { detenerFrases(); mostrarFrase(); tmrFrase = setInterval(mostrarFrase, 4500); });
+
+/* ---------- 2. RESPIRACIÓN (arranca sola; 3 ciclos de 4 s inhalando y 4 s exhalando) ---------- */
+let tmrResp = null;
+function detenerRespiracion() { clearInterval(tmrResp); tmrResp = null; }
+function iniciarRespiracion() {
+  detenerRespiracion();
+  const aro = $("aro"), txt = $("respTexto"), num = $("respNum"), ciclo = $("respCiclo");
+  const total = CONFIG.ciclosRespiracion, fases = total * 2;   // cada ciclo = inhalar + exhalar
+  let t = 0;                                                    // segundos transcurridos
+  aro.style.transition = "none"; aro.style.transform = "scale(.55)"; void aro.offsetWidth;   // vuelve al tamaño chico
+  aro.style.transition = "";
+  function tic() {
+    const fase = Math.floor(t / 4);
+    if (fase >= fases) {                                        // terminó
+      detenerRespiracion();
+      txt.textContent = CONFIG.textoListo; num.textContent = ""; ciclo.textContent = "";
+      aro.style.transform = "scale(.8)";
+      confeti(...centro(), 30);
+      $("btnRespSig").classList.add("llama");
+      return;
+    }
+    const inhala = fase % 2 === 0;
+    if (t % 4 === 0) {                                          // cambio de fase: el círculo crece o se achica durante 4 s
+      txt.textContent = inhala ? CONFIG.textoInhala : CONFIG.textoExhala;
+      aro.style.transform = inhala ? "scale(1)" : "scale(.55)";
+      ciclo.textContent = CONFIG.textoCiclo + " " + (Math.floor(fase / 2) + 1) + "/" + total;
+    }
+    num.textContent = 4 - (t % 4);                              // cuenta 4, 3, 2, 1
+    t++;
+  }
+  setTimeout(() => { if (actual === 2) { tic(); tmrResp = setInterval(tic, 1000); } }, 700);
+}
+$("btnRespirar").addEventListener("click", iniciarRespiracion);
+$("respTexto").textContent = "🫧";
+
+/* ---------- 3. JUEGO: EL RENO ATRAPA ARBOLITOS ---------- */
+const arena = $("arena"), reno = $("reno");
+let juegoActivo = false, meta = 10, atrapados = 0, arboles = [], rx = 0, aw = 0, ah = 0, ultimo = 0, proxArbol = 0, rafJuego = null;
+const RENO_ANCHO = 56, ARBOL = 34;
+function colocarReno() { reno.style.transform = "translateX(" + (rx - RENO_ANCHO / 2) + "px)"; }
+function moverRenoA(clientX) {
+  const r = arena.getBoundingClientRect();
+  rx = Math.max(RENO_ANCHO / 2, Math.min(aw - RENO_ANCHO / 2, (clientX - r.left) * (aw / r.width)));
+  colocarReno();
+}
+arena.addEventListener("pointerdown", (e) => moverRenoA(e.clientX));
+arena.addEventListener("pointermove", (e) => moverRenoA(e.clientX));
+function pasoReno(d) { rx = Math.max(RENO_ANCHO / 2, Math.min(aw - RENO_ANCHO / 2, rx + d)); colocarReno(); }
+$("izq").addEventListener("click", () => pasoReno(-50));
+$("der").addEventListener("click", () => pasoReno(50));
+document.addEventListener("keydown", (e) => { if (!juegoActivo) return; if (e.key === "ArrowLeft") pasoReno(-40); if (e.key === "ArrowRight") pasoReno(40); });
+// Copos de nieve decorativos
+for (let i = 0; i < 10; i++) {
+  const n = document.createElement("span");
+  n.className = "nieve"; n.textContent = "❄"; n.style.left = (i * 10 + Math.random() * 6) + "%";
+  n.style.fontSize = (10 + Math.random() * 10) + "px"; n.style.animationDuration = (5 + Math.random() * 5) + "s"; n.style.animationDelay = (-Math.random() * 8) + "s";
+  arena.appendChild(n);
+}
+function crearArbol() {
+  const el = document.createElement("span");
+  el.className = "arbol"; el.textContent = "🎄";
+  const x = ARBOL / 2 + Math.random() * (aw - ARBOL);
+  arena.appendChild(el);
+  arboles.push({ el, x, y: -ARBOL, v: 150 + Math.random() * 90 });   // v = velocidad de caída (px por segundo)
+}
+function quitarArbol(a) { a.el.remove(); arboles = arboles.filter((t) => t !== a); }
+function bucle(t) {
+  if (!juegoActivo) return;
+  const dt = Math.min(0.05, (t - ultimo) / 1000); ultimo = t;
+  proxArbol -= dt;
+  if (proxArbol <= 0 && arboles.length < 4) { crearArbol(); proxArbol = 1.6 + Math.random() * 0.8; }
+  const sueloY = ah - 12 - 50;                      // altura a la que "toca" el reno
+  [...arboles].forEach((a) => {
+    a.y += a.v * dt;
+    a.el.style.transform = "translate(" + (a.x - ARBOL / 2) + "px," + a.y + "px)";
+    if (a.y + ARBOL >= sueloY && a.y <= ah && Math.abs(a.x - rx) < RENO_ANCHO / 2 + 6) {
+      quitarArbol(a); atrapar(a.x);
+    } else if (a.y > ah) quitarArbol(a);            // si se cae, no pasa nada: sale otro
+  });
+  rafJuego = requestAnimationFrame(bucle);
+}
+function atrapar(x) {
+  atrapados++;
+  $("marcador").textContent = atrapados + "/" + meta;
+  $("relleno").style.transform = "scaleX(" + atrapados / meta + ")";
+  $("pista").textContent = CONFIG.pistaOk[Math.min(atrapados - 1, CONFIG.pistaOk.length - 1)] || "";
+  reno.classList.remove("salta"); void reno.offsetWidth; reno.classList.add("salta");
+  arena.querySelectorAll(".frasepop").forEach((n) => n.remove());
+  const fp = document.createElement("div"); fp.className = "frasepop"; fp.textContent = CONFIG.pistaOk[Math.min(atrapados - 1, CONFIG.pistaOk.length - 1)] || ""; arena.appendChild(fp); setTimeout(() => fp.remove(), 4800);
+  const m = document.createElement("span"); m.className = "mas"; m.textContent = "+1"; m.style.left = (x - 10) + "px"; arena.appendChild(m); setTimeout(() => m.remove(), 800);
+  const r = arena.getBoundingClientRect(); confeti(r.left + x, r.bottom - 60, 10); vibrar(20);
+  if (atrapados >= meta) {
+    juegoActivo = false; cancelAnimationFrame(rafJuego);
+    arboles.forEach((a) => a.el.remove()); arboles = [];
+    setTimeout(() => { ir(4); confeti(...centro(), 90); }, 4500);   // deja ver la última frase antes de pasar
+  }
+}
+function iniciarJuego() {
+  if (juegoActivo) return;
+  meta = CONFIG.metaArboles; atrapados = 0; arboles = [];
+  aw = arena.clientWidth; ah = arena.clientHeight; rx = aw / 2; colocarReno();   // clientWidth no se ve afectado por la animación de entrada
+  $("marcador").textContent = "0/" + meta; $("relleno").style.transform = "scaleX(0)"; $("pista").textContent = CONFIG.pistaInicio;
+  juegoActivo = true; proxArbol = 0.4; ultimo = performance.now();
+  rafJuego = requestAnimationFrame(bucle);
+}
+
+/* ---------- 4. JARDÍN, DÍA DE SALIDA Y WHATSAPP ---------- */
+const coloresFlor = ["#ff6ec7", "#ffe14d", "#8b5cf6", "#5ee7ff", "#ff9a6e", "#ffffff"];
+const jardin = $("jardin");
+for (let i = 0; i < 9; i++) {
+  const f = document.createElement("div");
+  f.className = "flor" + (i % 2 ? " meciendo" : "");
+  f.style.left = (i * 11.5 - 2) + "%";
+  f.style.height = (90 + (i * 37) % 70) + "px";
+  f.style.setProperty("--d", (i * 0.18) + "s");
+  f.style.setProperty("--pet", coloresFlor[i % coloresFlor.length]);
+  let petalos = "";
+  for (let k = 0; k < 6; k++) petalos += '<i style="--r:' + (k * 60) + 'deg"></i>';
+  f.innerHTML = '<div class="tallo"></div><div class="cabeza">' + petalos + "<b></b></div>";
+  jardin.appendChild(f);
+}
+let dia = null;
+function chips(contenedor, lista, alElegir) {
+  lista.forEach((t) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", "false"); b.textContent = t;
+    b.addEventListener("click", () => {
+      contenedor.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true"); alElegir(t);
+      const r = b.getBoundingClientRect(); confeti(r.left + r.width / 2, r.top, 10); vibrar(15);
+      actualizarWsp();
+    });
+    contenedor.appendChild(b);
+  });
+}
+function actualizarWsp() {
+  const a = $("btnWsp");
+  if (dia) {
+    const texto = CONFIG.mensajeWsp.replace("{dia}", dia).replace("{hora}", CONFIG.hora).replace("{tuyo}", CONFIG.nombreTuyo).replace("{ella}", CONFIG.nombreElla);
+    a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto);
+    a.classList.add("lista"); $("hint").textContent = "";
+  }
+}
+// Días de la PRÓXIMA semana (empezando en el lunes siguiente)
+function etiquetasDias() {
+  if (!CONFIG.usarFechas) return CONFIG.dias;
+  const hoy = new Date(), aLunes = ((1 - hoy.getDay() + 7) % 7) || 7;
+  const lunes = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + aLunes);
+  const orden = [1, 2, 3, 4, 5, 6, 0];                       // lunes a domingo
+  return CONFIG.dias.map((nombre, i) => {
+    const f = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + orden.indexOf(orden[i]));
+    return nombre + " " + f.getDate() + " " + f.toLocaleDateString("es-PE", { month: "short" }).replace(".", "");
+  });
+}
+chips($("dias"), etiquetasDias(), (t) => { dia = t; });
+</script>
+</body>
+</html>
